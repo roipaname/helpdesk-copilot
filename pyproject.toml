@@ -1,0 +1,29 @@
+[project]
+name = "helpdesk-copilot"
+version = "0.1.0"
+description = "Support assistant for a fictional ISP, built on Claude API fundamentals"
+readme = "README.md"
+authors = [
+    { name = "roipaname", email = "roipaname@gmail.com" }
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "anthropic>=2.25.0",
+    "httpx>=0.29.0",
+    "loguru>=0.8.0",
+    "python-dotenv>=1.2.4",
+]
+
+[tool.uv]
+package = false
+no-build = true
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
